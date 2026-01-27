@@ -17,6 +17,18 @@ class Tempat extends Model
         'kategori_id',
         'fasilitas',
         'header_image',
-        'status'
+        'status',
+        'latitude',
+        'longitude'
     ];
+
+    public function kategori()
+    {
+        return $this->belongsTo(Kategori::class, 'kategori_id');
+    }
+
+    public function galleries()
+    {
+        return $this->hasMany(TempatGambar::class, 'tempat_id');
+    }
 }

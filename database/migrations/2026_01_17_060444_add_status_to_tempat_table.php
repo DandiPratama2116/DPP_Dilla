@@ -12,7 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('tempat', function (Blueprint $table) {
-            $table->string('status')->default('active')->after('kategori_id');
+            if (!Schema::hasColumn('tempat', 'status')) {
+                $table->string('status')->default('active')->after('kategori_id');
+            }
         });
     }
 

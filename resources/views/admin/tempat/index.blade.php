@@ -179,6 +179,10 @@
                     <input type="text" name="alamat" id="inputAlamat" required placeholder="Jl. Jendral Sudirman No. 10" class="w-full px-3.5 py-3 rounded-[10px] border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#E8792E] focus:ring-1 focus:ring-[#E8792E] transition-all placeholder:text-gray-400">
                 </div>
 
+
+
+
+
                 <div class="space-y-1.5">
                     <label class="text-sm font-medium block text-gray-700">Deskripsi</label>
                     <textarea rows="4" name="deskripsi" id="inputDeskripsi" placeholder="Deskripsi singkat tentang tempat..." class="w-full px-3.5 py-3 rounded-[10px] border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#E8792E] focus:ring-1 focus:ring-[#E8792E] transition-all resize-none placeholder:text-gray-400"></textarea>
@@ -409,10 +413,36 @@
                  headerPreview.querySelector('.upload-text').classList.remove('hidden');
             }
 
-            // Clear galleries for update (unless we load existing images via ajax, 
-            // but for now we just allow uploading new ones)
-            document.getElementById('gallery-menu').innerHTML = '';
-            document.getElementById('gallery-suasana').innerHTML = '';
+            // Clear galleries for update
+            const galleryMenu = document.getElementById('gallery-menu');
+            const gallerySuasana = document.getElementById('gallery-suasana');
+
+            galleryMenu.innerHTML = '';
+            gallerySuasana.innerHTML = '';
+
+            const textMenu = document.getElementById('text-menu');
+            const textSuasana = document.getElementById('text-suasana');
+            
+            if(textMenu) textMenu.classList.remove('hidden');
+            if(textSuasana) textSuasana.classList.remove('hidden');
+
+            if(item.galleries && item.galleries.length > 0) {
+                item.galleries.forEach(img => {
+                    const imgEl = document.createElement('img');
+                    imgEl.src = `/storage/${img.path}`;
+                    imgEl.className = 'flex-shrink-0 w-20 h-20 rounded-lg object-cover border border-gray-200';
+                    
+                    if(img.jenis === 'menu') {
+                        galleryMenu.appendChild(imgEl);
+                        if(textMenu) textMenu.classList.add('hidden');
+                        galleryMenu.classList.remove('hidden');
+                    } else if(img.jenis === 'suasana') {
+                        gallerySuasana.appendChild(imgEl);
+                        if(textSuasana) textSuasana.classList.add('hidden');
+                        gallerySuasana.classList.remove('hidden');
+                    }
+                });
+            }
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
